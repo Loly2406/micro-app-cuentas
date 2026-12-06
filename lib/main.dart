@@ -10,11 +10,13 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
-  // App Check (obligatorio en Firebase AI Logic). Proveedor de DEPURACIÓN solo
-  // para desarrollo local: el token de depuración nunca se sube al repositorio.
+  // App Check (obligatorio en Firebase AI Logic). Proveedores de DEPURACIÓN
+  // solo para desarrollo local: en web se usa el token de depuración
+  // habilitado en web/index.html. Ningún token se sube al repositorio.
   await FirebaseAppCheck.instance.activate(
-    androidProvider: AndroidProvider.debug,
-    appleProvider: AppleProvider.debug,
+    providerWeb: ReCaptchaV3Provider('clave-de-depuracion'),
+    providerAndroid: AndroidDebugProvider(),
+    providerApple: AppleDebugProvider(),
   );
   runApp(const MicroAppCuentas());
 }

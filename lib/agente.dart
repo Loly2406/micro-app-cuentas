@@ -95,7 +95,7 @@ class Agente {
       '${llamada.name}(${jsonEncode(llamada.args)})',
     ));
 
-    final Map<String, Object?> observacion;
+    Map<String, Object?> observacion;
     final herramienta = _herramientas[llamada.name];
 
     if (herramienta == null) {
