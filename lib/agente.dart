@@ -41,7 +41,7 @@ class Agente {
 
   // La credencial de Gemini vive en Firebase AI Logic, no en este código.
   late final GenerativeModel _modelo = FirebaseAI.googleAI().generativeModel(
-    model: 'gemini-3.8-flash',
+    model: 'gemini-3.5-flash-lite',
     systemInstruction: Content.system(instruccionesSistema),
     tools: [
       Tool.functionDeclarations([dividirCuentaDeclaracion]),
